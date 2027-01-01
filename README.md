@@ -8,3 +8,5 @@ Testing work for the registration flow of https://www.automationexercise.com/log
 | [automation-testing](automation-testing/) | Note on what to automate later. No test code yet |
 
 No test has been run.
+
+Every change goes through a pull request into `develop`. `main` is updated from `develop` by a pull request.
