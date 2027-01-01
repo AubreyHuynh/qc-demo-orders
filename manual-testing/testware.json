@@ -334,6 +334,7 @@
       "area": "Signup form",
       "path": "UI",
       "priority": "P2",
+      "marks": "Regression",
       "precondition": "Signed out.",
       "summary": "The signup form shows its heading, two empty fields and the button, and can be reached by keyboard in that order",
       "steps": [
@@ -364,6 +365,7 @@
       "area": "Signup form",
       "path": "Negative",
       "priority": "P1",
+      "marks": "Regression",
       "precondition": "Signed out.",
       "summary": "The form is not submitted when Name is empty",
       "steps": [
@@ -396,6 +398,7 @@
       "area": "Signup form",
       "path": "Negative",
       "priority": "P1",
+      "marks": "Regression",
       "precondition": "Signed out.",
       "summary": "The form is not submitted when Email Address is empty",
       "steps": [
@@ -427,6 +430,7 @@
       "area": "Signup form",
       "path": "Negative",
       "priority": "P1",
+      "marks": "Regression",
       "precondition": "Signed out.",
       "summary": "Text that is not an email address is refused in Email Address",
       "steps": [
@@ -462,6 +466,7 @@
       "area": "Signup form",
       "path": "Positive",
       "priority": "P1",
+      "marks": "Smoke, Regression",
       "precondition": "Signed out. The email address is not registered.",
       "summary": "A name and a new email address lead to the account page",
       "steps": [
@@ -482,7 +487,7 @@
       "type": "Functional",
       "technique": "State transition testing",
       "execution": "Manual",
-      "note": "Submits data to a public site, so a run needs approval before a run. Stop on the account page; no account is created. TC-014 checks that the address stays free."
+      "note": "Submits data to a public site, so a run needs approval. Stop on the account page; no account is created. TC-014 checks that the address stays free."
     },
     {
       "id": "TC-006",
@@ -492,6 +497,7 @@
       "area": "Signup form",
       "path": "Negative",
       "priority": "P1",
+      "marks": "Smoke, Regression",
       "precondition": "An account was created with TC-009, without the clean-up, in a normal browser window. That window stays open and signed in. A private window of the same browser is open and signed out.",
       "summary": "An email address that is already registered is refused",
       "steps": [
@@ -522,6 +528,7 @@
       "area": "Signup form",
       "path": "Recovery",
       "priority": "P2",
+      "marks": "Regression",
       "precondition": "An account was created with TC-009, without the clean-up, in a normal browser window. That window stays open and signed in. A private window of the same browser is open and signed out.",
       "summary": "After the refusal of a registered email address, a new one is accepted",
       "steps": [
@@ -556,6 +563,7 @@
       "area": "Account page",
       "path": "State",
       "priority": "P2",
+      "marks": "Regression",
       "precondition": "Signed out, new private window. The signup form was not submitted in it.",
       "summary": "The account page cannot be opened without the signup form",
       "steps": [
@@ -582,6 +590,7 @@
       "area": "Complete registration",
       "path": "Positive",
       "priority": "P1",
+      "marks": "Smoke, Regression",
       "precondition": "Signed out. The email address is not registered.",
       "summary": "A visitor who fills in all details gets an account and is signed in",
       "steps": [
@@ -621,7 +630,7 @@
       "type": "Functional",
       "technique": "State transition testing",
       "execution": "Manual",
-      "note": "The page was not observed. BLOCKED only when a message at a field refuses a value of this case: write the message down. An error page, or no \"ACCOUNT CREATED!\" without such a message, is a FAIL. Creates an account on a public site, so a run needs approval before a run. Clean up: click \"Delete Account\" and check that \"ACCOUNT DELETED!\" is shown."
+      "note": "The page was not observed. BLOCKED only when a message at a field refuses a value of this case: write the message down. An error page, or no \"ACCOUNT CREATED!\" without such a message, is a FAIL. Creates an account on a public site, so a run needs approval. Clean up: click \"Delete Account\" and check that \"ACCOUNT DELETED!\" is shown."
     },
     {
       "id": "TC-010",
@@ -631,6 +640,7 @@
       "area": "Data after registration",
       "path": "Positive",
       "priority": "P1",
+      "marks": "Regression",
       "precondition": "Signed in with an account that was just created with TC-009, without the clean-up. The cart is empty.",
       "summary": "The address entered at registration is shown as delivery and billing address in the checkout",
       "steps": [
@@ -652,7 +662,7 @@
       "type": "Functional",
       "technique": "Equivalence partitioning",
       "execution": "Manual",
-      "note": "If First name, Last name, Company or Mobile Number is missing, write it down and raise a question: no source says that they belong to the address. Do not place the order. Creates an account on a public site, so a run needs approval before a run. Clean up: click \"Delete Account\" and check that \"ACCOUNT DELETED!\" is shown."
+      "note": "If First name, Last name, Company or Mobile Number is missing, write it down and raise a question: no source says that they belong to the address. Do not place the order. Creates an account on a public site, so a run needs approval. Clean up: click \"Delete Account\" and check that \"ACCOUNT DELETED!\" is shown."
     },
     {
       "id": "TC-011",
@@ -662,6 +672,7 @@
       "area": "Signup form",
       "path": "Negative",
       "priority": "P2",
+      "marks": "Regression",
       "precondition": "Signed out. The email address is not registered.",
       "summary": "A name made only of spaces is refused",
       "steps": [
@@ -683,7 +694,7 @@
       "type": "Functional",
       "technique": "Error guessing",
       "execution": "Manual",
-      "note": "Submits data to a public site, so a run needs approval before a run. The message has no source: write down the text that is shown."
+      "note": "Submits data to a public site, so a run needs approval. The message has no source: write down the text that is shown."
     },
     {
       "id": "TC-012",
@@ -693,6 +704,7 @@
       "area": "Signup form",
       "path": "Negative",
       "priority": "P1",
+      "marks": "Regression",
       "precondition": "An account was created with TC-009 and the email address in small letters, without the clean-up, in a normal browser window. That window stays open and signed in. A private window of the same browser is open and signed out.",
       "summary": "An email address registered in small letters is refused when typed in capitals",
       "steps": [
@@ -724,6 +736,7 @@
       "area": "Signup form",
       "path": "Negative",
       "priority": "P2",
+      "marks": "Regression",
       "precondition": "An account was created with TC-009 and the email address in capitals, without the clean-up, in a normal browser window. That window stays open and signed in. A private window of the same browser is open and signed out.",
       "summary": "An email address registered with capitals is refused when typed in small letters",
       "steps": [
@@ -755,6 +768,7 @@
       "area": "Account page",
       "path": "State",
       "priority": "P2",
+      "marks": "Regression",
       "precondition": "Signed out. The email address is not registered.",
       "summary": "An email address can be used again after the account page was left without creating the account",
       "steps": [
@@ -791,6 +805,7 @@
       "area": "Complete registration",
       "path": "State",
       "priority": "P2",
+      "marks": "Regression",
       "precondition": "Signed out. The email address is not registered.",
       "summary": "A double click on \"Create Account\" creates one account without an error",
       "steps": [
@@ -827,6 +842,7 @@
       "area": "Account page",
       "path": "UI",
       "priority": "P2",
+      "marks": "Regression",
       "precondition": "Signed out. The email address is not registered.",
       "summary": "The account page offers every field and both checkboxes that the site names in its Test Case 1",
       "steps": [
@@ -861,6 +877,7 @@
       "area": "Account page",
       "path": "Negative",
       "priority": "P1",
+      "marks": "Regression",
       "precondition": "Signed out. The email address is not registered.",
       "summary": "The password is not readable while it is typed on the account page",
       "steps": [
@@ -893,6 +910,7 @@
       "area": "Account page",
       "path": "Negative",
       "priority": "P1",
+      "marks": "Regression",
       "precondition": "An account was created with TC-009, without the clean-up, in a normal browser window. That window stays open and signed in. A private window of the same browser is open and signed out.",
       "summary": "A registered email address entered on the account page does not create a second account",
       "steps": [
@@ -930,6 +948,7 @@
       "area": "Account page",
       "path": "State",
       "priority": "P1",
+      "marks": "Regression",
       "precondition": "A normal window and a private window of the same browser are open, both signed out. Two private windows do not work, because they can share one session. The email address is not registered.",
       "summary": "Of two visitors on the account page with the same new email address, only the first gets an account",
       "steps": [
@@ -966,6 +985,7 @@
       "area": "Complete registration",
       "path": "Positive",
       "priority": "P2",
+      "marks": "Regression",
       "precondition": "Signed out. The email address is not registered.",
       "summary": "An account is created with both checkboxes unticked",
       "steps": [
