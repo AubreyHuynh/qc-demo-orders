@@ -5,6 +5,7 @@
 | [test-plan.md](test-plan.md) | Scope, risks, strategy and criteria |
 | [test-basis.md](test-basis.md) | The published texts that the cases quote |
 | [test-cases.md](test-cases.md) | Traceability matrix, 20 test cases and Q&A |
+| [test-suites.md](test-suites.md) | The cases grouped into suites, with Smoke and Regression marks |
 | [testware.json](testware.json) | Source of test-cases.md |
 | [cross-check.md](cross-check.md) | Review of the high-risk rules and cases |
 
