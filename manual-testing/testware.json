@@ -1,0 +1,1190 @@
+{
+  "title": "Registration flow of automationexercise.com",
+  "project": "qc-demo-orders (QA-1, QA-2)",
+  "basis": "Signup form, published Test Cases 1, 5 and 23, all read 2026-12-30. No requirement document",
+  "environment": "production-readonly",
+  "plan": "test-plan.md, version 1.0",
+  "author": "QA",
+  "reviewer": "",
+  "history": [
+    {
+      "version": "0.1",
+      "date": "2026-12-30",
+      "author": "QA",
+      "change": "Signup form complete. Account and address page waits for screenshots"
+    },
+    {
+      "version": "0.2",
+      "date": "2026-12-30",
+      "author": "QA",
+      "change": "Answers to questions 4 to 8: R-008, R-009, R-018 and R-019 confirmed, R-010 withdrawn, TC-011 to TC-015 added"
+    },
+    {
+      "version": "0.3",
+      "date": "2027-01-01",
+      "author": "QA",
+      "change": "Question 1 answered with B: TC-009, TC-010 and TC-015 completed from published texts, TC-016 added, questions 9 to 11 added"
+    },
+    {
+      "version": "0.4",
+      "date": "2027-01-01",
+      "author": "QA",
+      "change": "Answers to questions 9 to 11 and to A and B of the cross-check (now 12 and 13). Findings F1, F2, F5 and F6 corrected. R-021 to R-023 and TC-017 to TC-020 added, R-013 and R-020 withdrawn"
+    },
+    {
+      "version": "0.5",
+      "date": "2027-01-01",
+      "author": "QA",
+      "change": "Finding N1 of the re-check corrected in TC-018 and TC-019, with the wording of QA"
+    }
+  ],
+  "rules": [
+    {
+      "source": "QA-1, signup form on /login, read 2026-12-30",
+      "id": "R-001",
+      "text": "The section \"New User Signup!\" has an empty field \"Name\", an empty field \"Email Address\" and the button \"Signup\".",
+      "type": "UI",
+      "state": "assumption",
+      "risk": "medium",
+      "questions": [],
+      "coverage": "Covered",
+      "gap": ""
+    },
+    {
+      "source": "QA-1, signup form on /login, read 2026-12-30 (attribute required)",
+      "id": "R-002",
+      "text": "The signup form is not submitted while Name is empty.",
+      "type": "validation",
+      "state": "assumption",
+      "risk": "high",
+      "questions": [],
+      "coverage": "Covered",
+      "gap": ""
+    },
+    {
+      "source": "QA-1, signup form on /login, read 2026-12-30 (attribute required)",
+      "id": "R-003",
+      "text": "The signup form is not submitted while Email Address is empty.",
+      "type": "validation",
+      "state": "assumption",
+      "risk": "high",
+      "questions": [],
+      "coverage": "Covered",
+      "gap": ""
+    },
+    {
+      "source": "QA-1, signup form on /login, read 2026-12-30 (field type email)",
+      "id": "R-004",
+      "text": "The signup form is not submitted while Email Address does not have the form of an email address.",
+      "type": "validation",
+      "state": "assumption",
+      "risk": "high",
+      "questions": [],
+      "coverage": "Covered",
+      "gap": ""
+    },
+    {
+      "source": "QA-1, published Test Case 1, steps 6 to 8",
+      "id": "R-005",
+      "text": "A name and an email address that is not registered lead to the page \"ENTER ACCOUNT INFORMATION\".",
+      "type": "state",
+      "state": "assumption",
+      "risk": "high",
+      "questions": [],
+      "coverage": "Covered",
+      "gap": ""
+    },
+    {
+      "source": "QA-1, published Test Case 5, steps 6 to 8",
+      "id": "R-006",
+      "text": "An email address that is already registered is refused with \"Email Address already exist!\".",
+      "type": "business",
+      "state": "assumption",
+      "risk": "high",
+      "questions": [],
+      "coverage": "Covered",
+      "gap": ""
+    },
+    {
+      "source": "QA-1, /signup opened directly, read 2026-12-30",
+      "id": "R-007",
+      "text": "Opening /signup without submitting the signup form shows the login and signup page, not the account page.",
+      "type": "state",
+      "state": "assumption",
+      "risk": "medium",
+      "questions": [],
+      "coverage": "Covered",
+      "gap": ""
+    },
+    {
+      "source": "QA-1, answer to question 6, 2026-12-30",
+      "id": "R-008",
+      "text": "A registered email address typed in other capitals is refused as already registered.",
+      "type": "business",
+      "state": "confirmed",
+      "risk": "high",
+      "questions": [
+        "6"
+      ],
+      "coverage": "Covered",
+      "gap": ""
+    },
+    {
+      "source": "QA-1, answer to question 5, 2026-12-30",
+      "id": "R-009",
+      "text": "On the signup form, a name made only of spaces is refused.",
+      "type": "validation",
+      "state": "confirmed",
+      "risk": "medium",
+      "questions": [
+        "5"
+      ],
+      "coverage": "Covered",
+      "gap": "The answer names no message, so TC-011 checks only the refusal"
+    },
+    {
+      "source": "QA-1, answer to question 4, 2026-12-30",
+      "id": "R-010",
+      "text": "Longest name and email address, email domain without a dot, password rules, and formats of zipcode and mobile number.",
+      "type": "validation",
+      "state": "withdrawn",
+      "risk": "high",
+      "questions": [
+        "4"
+      ],
+      "coverage": "",
+      "gap": "Answer B: leave them out, explore in a later run. No limit or format has a source, so there is no pass or fail case"
+    },
+    {
+      "source": "QA-1, published Test Case 1, steps 9 to 11",
+      "id": "R-011",
+      "text": "The account page asks for Title, Name, Email, Password and Date of birth, and offers \"Sign up for our newsletter!\" and \"Receive special offers from our partners!\".",
+      "type": "UI",
+      "state": "assumption",
+      "risk": "high",
+      "questions": [
+        "1"
+      ],
+      "coverage": "Covered",
+      "gap": "Not observed: kind of each field, default values, list entries and exact labels. Write them down in the first run"
+    },
+    {
+      "source": "QA-1, published Test Case 1, step 12",
+      "id": "R-012",
+      "text": "The account page asks for First name, Last name, Company, Address, Address2, Country, State, City, Zipcode and Mobile Number.",
+      "type": "UI",
+      "state": "assumption",
+      "risk": "high",
+      "questions": [
+        "1"
+      ],
+      "coverage": "Covered",
+      "gap": "Not observed: kind of each field, the entries of Country and exact labels. Write them down in the first run"
+    },
+    {
+      "source": "QA-1, answer to question 9, 2027-01-01",
+      "id": "R-013",
+      "text": "Which fields of the account page are required, and what is shown when one is empty.",
+      "type": "validation",
+      "state": "withdrawn",
+      "risk": "high",
+      "questions": [
+        "9"
+      ],
+      "coverage": "",
+      "gap": "Answer C: leave it out, explore in a later run. No pass or fail case"
+    },
+    {
+      "source": "QA-1, answer to question 10, 2027-01-01",
+      "id": "R-014",
+      "text": "On the account page, the password is hidden while it is typed.",
+      "type": "validation",
+      "state": "confirmed",
+      "risk": "high",
+      "questions": [
+        "10"
+      ],
+      "coverage": "Covered",
+      "gap": ""
+    },
+    {
+      "source": "QA-1, published Test Case 1, steps 13 and 14",
+      "id": "R-015",
+      "text": "\"Create Account\" with all details filled in shows \"ACCOUNT CREATED!\".",
+      "type": "business",
+      "state": "assumption",
+      "risk": "high",
+      "questions": [
+        "1"
+      ],
+      "coverage": "Covered",
+      "gap": "Creation with missing details is left out (R-013)"
+    },
+    {
+      "source": "QA-1, published Test Case 1, steps 15 and 16",
+      "id": "R-016",
+      "text": "\"Continue\" after the creation shows the user as signed in, with \"Logged in as\" and the user name.",
+      "type": "state",
+      "state": "assumption",
+      "risk": "medium",
+      "questions": [
+        "1"
+      ],
+      "coverage": "Covered",
+      "gap": ""
+    },
+    {
+      "source": "QA-1, published Test Case 23, steps 12 and 13",
+      "id": "R-017",
+      "text": "The delivery and the billing address in the checkout are the address entered at registration.",
+      "type": "data",
+      "state": "assumption",
+      "risk": "high",
+      "questions": [
+        "1"
+      ],
+      "coverage": "Covered",
+      "gap": "No source says whether names, company and mobile number belong to the address. TC-010 compares them only where shown"
+    },
+    {
+      "source": "QA-1, answer to question 7, 2026-12-30",
+      "id": "R-018",
+      "text": "An email address can be used again when the visitor left the account page without creating the account.",
+      "type": "state",
+      "state": "confirmed",
+      "risk": "medium",
+      "questions": [
+        "7"
+      ],
+      "coverage": "Covered",
+      "gap": ""
+    },
+    {
+      "source": "QA-1, answer to question 8, 2026-12-30",
+      "id": "R-019",
+      "text": "A double click on \"Create Account\" creates one account and shows \"ACCOUNT CREATED!\" without an error.",
+      "type": "state",
+      "state": "confirmed",
+      "risk": "medium",
+      "questions": [
+        "8"
+      ],
+      "coverage": "Partly covered",
+      "gap": "No page counts accounts, so \"one account\" is checked only indirectly"
+    },
+    {
+      "source": "QA-1, answer to question 11, 2027-01-01",
+      "id": "R-020",
+      "text": "Whether the account page already shows the name and email address from the signup form, and whether they can be changed.",
+      "type": "data",
+      "state": "withdrawn",
+      "risk": "medium",
+      "questions": [
+        "11"
+      ],
+      "coverage": "",
+      "gap": "Answer B: leave it out, explore in a later run. No pass or fail case"
+    },
+    {
+      "source": "QA-1, answer to question 12, 2027-01-01",
+      "id": "R-021",
+      "text": "An account is refused when a registered email address is entered on the account page.",
+      "type": "business",
+      "state": "confirmed",
+      "risk": "high",
+      "questions": [
+        "12"
+      ],
+      "coverage": "Covered",
+      "gap": "The answer names no message, so the case checks only the refusal"
+    },
+    {
+      "source": "QA-1, answer to question 12, 2027-01-01",
+      "id": "R-022",
+      "text": "When two visitors reach the account page with the same new email address, only the first creation succeeds and the second is refused.",
+      "type": "business",
+      "state": "confirmed",
+      "risk": "high",
+      "questions": [
+        "12"
+      ],
+      "coverage": "Covered",
+      "gap": "The answer names no message, so the case checks only the refusal"
+    },
+    {
+      "source": "QA-1, answer to question 13, 2027-01-01",
+      "id": "R-023",
+      "text": "An account can be created with both checkboxes unticked.",
+      "type": "business",
+      "state": "confirmed",
+      "risk": "medium",
+      "questions": [
+        "13"
+      ],
+      "coverage": "Covered",
+      "gap": ""
+    }
+  ],
+  "cases": [
+    {
+      "id": "TC-001",
+      "rules": [
+        "R-001"
+      ],
+      "area": "Signup form",
+      "path": "UI",
+      "priority": "P2",
+      "precondition": "Signed out.",
+      "summary": "The signup form shows its heading, two empty fields and the button, and can be reached by keyboard in that order",
+      "steps": [
+        "Open https://www.automationexercise.com/login",
+        "Look at the section on the right, without typing",
+        "Click in the field Name, then press Tab twice"
+      ],
+      "data": [
+        "No special data"
+      ],
+      "expected": [
+        "Step 2: the heading is \"New User Signup!\"",
+        "Step 2: two empty fields are shown with the hints \"Name\" and \"Email Address\"",
+        "Step 2: a button \"Signup\" is shown below the fields",
+        "Step 3: the focus moves to Email Address, then to the button \"Signup\""
+      ],
+      "level": "System",
+      "type": "Usability",
+      "technique": "Checklist-based testing",
+      "execution": "Manual",
+      "note": "The keyboard order follows the order of the fields in the page source."
+    },
+    {
+      "id": "TC-002",
+      "rules": [
+        "R-002"
+      ],
+      "area": "Signup form",
+      "path": "Negative",
+      "priority": "P1",
+      "precondition": "Signed out.",
+      "summary": "The form is not submitted when Name is empty",
+      "steps": [
+        "Open https://www.automationexercise.com/login",
+        "Leave Name empty in \"New User Signup!\"",
+        "Enter the email address",
+        "Click \"Signup\""
+      ],
+      "data": [
+        "Name: empty",
+        "Email Address: qa1.<run>@example.com",
+        "<run> is the date and time of the run, for example 202701051030"
+      ],
+      "expected": [
+        "The browser marks the field Name as required",
+        "The section \"New User Signup!\" is still shown",
+        "The page \"ENTER ACCOUNT INFORMATION\" is not shown"
+      ],
+      "level": "System",
+      "type": "Functional",
+      "technique": "Equivalence partitioning",
+      "execution": "Manual",
+      "note": "The text of the hint comes from the browser and differs by browser and language."
+    },
+    {
+      "id": "TC-003",
+      "rules": [
+        "R-003"
+      ],
+      "area": "Signup form",
+      "path": "Negative",
+      "priority": "P1",
+      "precondition": "Signed out.",
+      "summary": "The form is not submitted when Email Address is empty",
+      "steps": [
+        "Open https://www.automationexercise.com/login",
+        "Enter the name in \"New User Signup!\"",
+        "Leave Email Address empty",
+        "Click \"Signup\""
+      ],
+      "data": [
+        "Name: Test Signup",
+        "Email Address: empty"
+      ],
+      "expected": [
+        "The browser marks the field Email Address of the signup form as required",
+        "The section \"New User Signup!\" is still shown",
+        "The page \"ENTER ACCOUNT INFORMATION\" is not shown"
+      ],
+      "level": "System",
+      "type": "Functional",
+      "technique": "Equivalence partitioning",
+      "execution": "Manual",
+      "note": "The text of the hint comes from the browser."
+    },
+    {
+      "id": "TC-004",
+      "rules": [
+        "R-004"
+      ],
+      "area": "Signup form",
+      "path": "Negative",
+      "priority": "P1",
+      "precondition": "Signed out.",
+      "summary": "Text that is not an email address is refused in Email Address",
+      "steps": [
+        "Open https://www.automationexercise.com/login",
+        "Enter the name in \"New User Signup!\"",
+        "Enter the first value of Email Address",
+        "Click \"Signup\"",
+        "Repeat steps 1 to 4 with each other value"
+      ],
+      "data": [
+        "Name: Test Signup",
+        "Email Address 1, no @: qa1.signup",
+        "Email Address 2, nothing before @: @example.com",
+        "Email Address 3, nothing after @: qa1.signup@",
+        "Email Address 4, space inside: qa1 signup@example.com"
+      ],
+      "expected": [
+        "For each value: the browser marks the field Email Address as not valid",
+        "For each value: the section \"New User Signup!\" is still shown",
+        "For each value: the page \"ENTER ACCOUNT INFORMATION\" is not shown"
+      ],
+      "level": "System",
+      "type": "Functional",
+      "technique": "Equivalence partitioning",
+      "execution": "Manual",
+      "note": "A domain without a dot, such as qa1@example, is left out by the answer to question 4."
+    },
+    {
+      "id": "TC-005",
+      "rules": [
+        "R-005"
+      ],
+      "area": "Signup form",
+      "path": "Positive",
+      "priority": "P1",
+      "precondition": "Signed out. The email address is not registered.",
+      "summary": "A name and a new email address lead to the account page",
+      "steps": [
+        "Open https://www.automationexercise.com/login",
+        "Enter the name and the email address in \"New User Signup!\"",
+        "Click \"Signup\""
+      ],
+      "data": [
+        "Name: Test Signup",
+        "Email Address: qa1.<run>@example.com",
+        "<run> is the date and time of the run, for example 202701051030"
+      ],
+      "expected": [
+        "\"ENTER ACCOUNT INFORMATION\" is shown",
+        "\"Email Address already exist!\" is not shown"
+      ],
+      "level": "System",
+      "type": "Functional",
+      "technique": "State transition testing",
+      "execution": "Manual",
+      "note": "Submits data to a public site, so a run needs approval before a run. Stop on the account page; no account is created. TC-014 checks that the address stays free."
+    },
+    {
+      "id": "TC-006",
+      "rules": [
+        "R-006"
+      ],
+      "area": "Signup form",
+      "path": "Negative",
+      "priority": "P1",
+      "precondition": "An account was created with TC-009, without the clean-up, in a normal browser window. That window stays open and signed in. A private window of the same browser is open and signed out.",
+      "summary": "An email address that is already registered is refused",
+      "steps": [
+        "In the private window, open https://www.automationexercise.com/login",
+        "Enter another name and the registered email address in \"New User Signup!\"",
+        "Click \"Signup\""
+      ],
+      "data": [
+        "Name: Second Person",
+        "Email Address: the address of the existing account"
+      ],
+      "expected": [
+        "The error \"Email Address already exist!\" is shown",
+        "The page \"ENTER ACCOUNT INFORMATION\" is not shown"
+      ],
+      "level": "System",
+      "type": "Functional",
+      "technique": "Equivalence partitioning",
+      "execution": "Manual",
+      "note": "Needs approval before a run. The spelling of the message is copied from published Test Case 5. TC-007 can use the same account. Clean up after the last case: in the normal window, click \"Delete Account\" and check that \"ACCOUNT DELETED!\" is shown."
+    },
+    {
+      "id": "TC-007",
+      "rules": [
+        "R-005",
+        "R-006"
+      ],
+      "area": "Signup form",
+      "path": "Recovery",
+      "priority": "P2",
+      "precondition": "An account was created with TC-009, without the clean-up, in a normal browser window. That window stays open and signed in. A private window of the same browser is open and signed out.",
+      "summary": "After the refusal of a registered email address, a new one is accepted",
+      "steps": [
+        "In the private window, open https://www.automationexercise.com/login",
+        "Enter the name and the registered email address in \"New User Signup!\"",
+        "Click \"Signup\"",
+        "Replace the name and the email address with the new values",
+        "Click \"Signup\""
+      ],
+      "data": [
+        "Name: Test Signup",
+        "Email Address, step 2: the address of the existing account",
+        "Email Address, step 4: qa1.b.<run>@example.com",
+        "<run> is the date and time of the run, for example 202701051030"
+      ],
+      "expected": [
+        "Step 3: \"Email Address already exist!\" is shown",
+        "Step 5: \"ENTER ACCOUNT INFORMATION\" is shown",
+        "Step 5: \"Email Address already exist!\" is no longer shown"
+      ],
+      "level": "System",
+      "type": "Functional",
+      "technique": "State transition testing",
+      "execution": "Manual",
+      "note": "Needs approval before a run. Clean up: in the normal window, click \"Delete Account\" and check that \"ACCOUNT DELETED!\" is shown."
+    },
+    {
+      "id": "TC-008",
+      "rules": [
+        "R-007"
+      ],
+      "area": "Account page",
+      "path": "State",
+      "priority": "P2",
+      "precondition": "Signed out, new private window. The signup form was not submitted in it.",
+      "summary": "The account page cannot be opened without the signup form",
+      "steps": [
+        "Open https://www.automationexercise.com/signup"
+      ],
+      "data": [
+        "No special data"
+      ],
+      "expected": [
+        "The section \"New User Signup!\" is shown",
+        "The page \"ENTER ACCOUNT INFORMATION\" is not shown"
+      ],
+      "level": "System",
+      "type": "Functional",
+      "technique": "State transition testing",
+      "execution": "Manual"
+    },
+    {
+      "id": "TC-009",
+      "rules": [
+        "R-015",
+        "R-016"
+      ],
+      "area": "Complete registration",
+      "path": "Positive",
+      "priority": "P1",
+      "precondition": "Signed out. The email address is not registered.",
+      "summary": "A visitor who fills in all details gets an account and is signed in",
+      "steps": [
+        "Open https://www.automationexercise.com/login",
+        "Enter Name and Email Address in \"New User Signup!\"",
+        "Click \"Signup\"",
+        "On \"ENTER ACCOUNT INFORMATION\", fill in Title, Password and Date of birth. Fill in Name and Email only if they are empty",
+        "Select \"Sign up for our newsletter!\" and \"Receive special offers from our partners!\"",
+        "Fill in First name, Last name, Company, Address, Address2, Country, State, City, Zipcode and Mobile Number",
+        "Click \"Create Account\"",
+        "Click \"Continue\""
+      ],
+      "data": [
+        "Name: Test Signup",
+        "Email Address: qa1.<run>@example.com",
+        "<run> is the date and time of the run, for example 202701051030",
+        "Password: the value of QC_SIGNUP_PASSWORD",
+        "First name: Test",
+        "Last name: Signup",
+        "Company: QA Example",
+        "Address: 1 Example Street",
+        "Address2: Floor 2",
+        "State: Example State",
+        "City: Example City",
+        "Zipcode: 12345",
+        "Mobile Number: 5550100123",
+        "Date of birth: 15 May 1990",
+        "Title: any title that the page accepts. Write down the value",
+        "Country: any country that the page accepts. Write down the value"
+      ],
+      "expected": [
+        "Step 3: \"ENTER ACCOUNT INFORMATION\" is shown",
+        "Step 7: \"ACCOUNT CREATED!\" is shown",
+        "Step 8: \"Logged in as Test Signup\" is shown at the top"
+      ],
+      "level": "Acceptance",
+      "type": "Functional",
+      "technique": "State transition testing",
+      "execution": "Manual",
+      "note": "The page was not observed. BLOCKED only when a message at a field refuses a value of this case: write the message down. An error page, or no \"ACCOUNT CREATED!\" without such a message, is a FAIL. Creates an account on a public site, so a run needs approval before a run. Clean up: click \"Delete Account\" and check that \"ACCOUNT DELETED!\" is shown."
+    },
+    {
+      "id": "TC-010",
+      "rules": [
+        "R-017"
+      ],
+      "area": "Data after registration",
+      "path": "Positive",
+      "priority": "P1",
+      "precondition": "Signed in with an account that was just created with TC-009, without the clean-up. The cart is empty.",
+      "summary": "The address entered at registration is shown as delivery and billing address in the checkout",
+      "steps": [
+        "Open https://www.automationexercise.com/products",
+        "Add one product to the cart",
+        "Click \"Cart\"",
+        "Click \"Proceed To Checkout\"",
+        "Compare the delivery address and the billing address with the data of TC-009"
+      ],
+      "data": [
+        "Address data as entered in TC-009, with the Country that was written down",
+        "Product: any"
+      ],
+      "expected": [
+        "Step 5: the delivery address and the billing address both show Address, Address2, City, State, Zipcode and Country with the values entered in TC-009. A missing one is a FAIL",
+        "Step 5: First name, Last name, Company and Mobile Number, where shown, have the values entered in TC-009"
+      ],
+      "level": "Acceptance",
+      "type": "Functional",
+      "technique": "Equivalence partitioning",
+      "execution": "Manual",
+      "note": "If First name, Last name, Company or Mobile Number is missing, write it down and raise a question: no source says that they belong to the address. Do not place the order. Creates an account on a public site, so a run needs approval before a run. Clean up: click \"Delete Account\" and check that \"ACCOUNT DELETED!\" is shown."
+    },
+    {
+      "id": "TC-011",
+      "rules": [
+        "R-009"
+      ],
+      "area": "Signup form",
+      "path": "Negative",
+      "priority": "P2",
+      "precondition": "Signed out. The email address is not registered.",
+      "summary": "A name made only of spaces is refused",
+      "steps": [
+        "Open https://www.automationexercise.com/login",
+        "Type three spaces in the field Name of \"New User Signup!\"",
+        "Enter the email address",
+        "Click \"Signup\""
+      ],
+      "data": [
+        "Name: three spaces",
+        "Email Address: qa1.<run>@example.com",
+        "<run> is the date and time of the run, for example 202701051030"
+      ],
+      "expected": [
+        "The page \"ENTER ACCOUNT INFORMATION\" is not shown",
+        "The section \"New User Signup!\" is shown"
+      ],
+      "level": "System",
+      "type": "Functional",
+      "technique": "Error guessing",
+      "execution": "Manual",
+      "note": "Submits data to a public site, so a run needs approval before a run. The message has no source: write down the text that is shown."
+    },
+    {
+      "id": "TC-012",
+      "rules": [
+        "R-008"
+      ],
+      "area": "Signup form",
+      "path": "Negative",
+      "priority": "P1",
+      "precondition": "An account was created with TC-009 and the email address in small letters, without the clean-up, in a normal browser window. That window stays open and signed in. A private window of the same browser is open and signed out.",
+      "summary": "An email address registered in small letters is refused when typed in capitals",
+      "steps": [
+        "In the private window, open https://www.automationexercise.com/login",
+        "Enter the name and the email address in \"New User Signup!\"",
+        "Click \"Signup\""
+      ],
+      "data": [
+        "Name: Second Person",
+        "Email Address of the existing account: qa1.<run>@example.com",
+        "Email Address to enter: QA1.<run>@EXAMPLE.COM",
+        "<run> is the date and time of the run, for example 202701051030"
+      ],
+      "expected": [
+        "The error \"Email Address already exist!\" is shown",
+        "The page \"ENTER ACCOUNT INFORMATION\" is not shown"
+      ],
+      "level": "System",
+      "type": "Functional",
+      "technique": "Equivalence partitioning",
+      "execution": "Manual",
+      "note": "Needs approval before a run. The answer to question 6 says refused; the message is the one of published Test Case 5. Clean up: in the normal window, click \"Delete Account\" and check that \"ACCOUNT DELETED!\" is shown."
+    },
+    {
+      "id": "TC-013",
+      "rules": [
+        "R-008"
+      ],
+      "area": "Signup form",
+      "path": "Negative",
+      "priority": "P2",
+      "precondition": "An account was created with TC-009 and the email address in capitals, without the clean-up, in a normal browser window. That window stays open and signed in. A private window of the same browser is open and signed out.",
+      "summary": "An email address registered with capitals is refused when typed in small letters",
+      "steps": [
+        "In the private window, open https://www.automationexercise.com/login",
+        "Enter the name and the email address in \"New User Signup!\"",
+        "Click \"Signup\""
+      ],
+      "data": [
+        "Name: Second Person",
+        "Email Address of the existing account: QA1.C.<run>@EXAMPLE.COM",
+        "Email Address to enter: qa1.c.<run>@example.com",
+        "<run> is the date and time of the run, for example 202701051030"
+      ],
+      "expected": [
+        "The error \"Email Address already exist!\" is shown",
+        "The page \"ENTER ACCOUNT INFORMATION\" is not shown"
+      ],
+      "level": "System",
+      "type": "Functional",
+      "technique": "Error guessing",
+      "execution": "Manual",
+      "note": "Needs approval before a run. The answer to question 6 says refused; the message is the one of published Test Case 5. Finds a comparison that converts only the new entry. Clean up: in the normal window, click \"Delete Account\" and check that \"ACCOUNT DELETED!\" is shown."
+    },
+    {
+      "id": "TC-014",
+      "rules": [
+        "R-018"
+      ],
+      "area": "Account page",
+      "path": "State",
+      "priority": "P2",
+      "precondition": "Signed out. The email address is not registered.",
+      "summary": "An email address can be used again after the account page was left without creating the account",
+      "steps": [
+        "Open https://www.automationexercise.com/login",
+        "Enter the name and the email address in \"New User Signup!\"",
+        "Click \"Signup\"",
+        "On \"ENTER ACCOUNT INFORMATION\", enter nothing and do not click \"Create Account\"",
+        "Open https://www.automationexercise.com/login again",
+        "Enter the same name and email address in \"New User Signup!\"",
+        "Click \"Signup\""
+      ],
+      "data": [
+        "Name: Test Signup",
+        "Email Address: qa1.d.<run>@example.com",
+        "<run> is the date and time of the run, for example 202701051030"
+      ],
+      "expected": [
+        "Step 3: \"ENTER ACCOUNT INFORMATION\" is shown",
+        "Step 7: \"ENTER ACCOUNT INFORMATION\" is shown again",
+        "Step 7: \"Email Address already exist!\" is not shown"
+      ],
+      "level": "System",
+      "type": "Functional",
+      "technique": "State transition testing",
+      "execution": "Manual",
+      "note": "Needs approval before a run. No account is created, so there is nothing to clean up."
+    },
+    {
+      "id": "TC-015",
+      "rules": [
+        "R-019",
+        "R-015"
+      ],
+      "area": "Complete registration",
+      "path": "State",
+      "priority": "P2",
+      "precondition": "Signed out. The email address is not registered.",
+      "summary": "A double click on \"Create Account\" creates one account without an error",
+      "steps": [
+        "Do steps 1 to 6 of TC-009 with the email address of this case",
+        "Double-click \"Create Account\"",
+        "Click \"Continue\"",
+        "Click \"Delete Account\", then \"Continue\"",
+        "Open https://www.automationexercise.com/login",
+        "Enter the same name and email address in \"New User Signup!\"",
+        "Click \"Signup\""
+      ],
+      "data": [
+        "Email Address: qa1.e.<run>@example.com",
+        "<run> is the date and time of the run, for example 202701051030",
+        "Other data as in TC-009"
+      ],
+      "expected": [
+        "Step 2: \"ACCOUNT CREATED!\" is shown, and no error is shown",
+        "Step 4: \"ACCOUNT DELETED!\" is shown after the click on \"Delete Account\"",
+        "Step 7: \"ENTER ACCOUNT INFORMATION\" is shown, so no second account with this email address is left"
+      ],
+      "level": "System",
+      "type": "Functional",
+      "technique": "Error guessing",
+      "execution": "Manual",
+      "note": "The page was not observed. BLOCKED only when a message at a field refuses a value of this case: write the message down. An error page, or no \"ACCOUNT CREATED!\" without such a message, is a FAIL. Needs approval before a run. Steps 4 to 7 check \"one account\" indirectly; if the deletion removes every account with this address, a second one would not be seen."
+    },
+    {
+      "id": "TC-016",
+      "rules": [
+        "R-011",
+        "R-012"
+      ],
+      "area": "Account page",
+      "path": "UI",
+      "priority": "P2",
+      "precondition": "Signed out. The email address is not registered.",
+      "summary": "The account page offers every field and both checkboxes that the site names in its Test Case 1",
+      "steps": [
+        "Open https://www.automationexercise.com/login",
+        "Enter the name and the email address in \"New User Signup!\"",
+        "Click \"Signup\"",
+        "Compare the page with the expected result, without typing or clicking \"Create Account\""
+      ],
+      "data": [
+        "Name: Test Signup",
+        "Email Address: qa1.f.<run>@example.com",
+        "<run> is the date and time of the run, for example 202701051030"
+      ],
+      "expected": [
+        "Step 3: \"ENTER ACCOUNT INFORMATION\" is shown",
+        "Step 4: there is a place to enter each of Title, Name, Email, Password and Date of birth",
+        "Step 4: the checkboxes \"Sign up for our newsletter!\" and \"Receive special offers from our partners!\" are shown",
+        "Step 4: there is a place to enter each of First name, Last name, Company, Address, Address2, Country, State, City, Zipcode and Mobile Number",
+        "Step 4: a button \"Create Account\" is shown"
+      ],
+      "level": "System",
+      "type": "Functional",
+      "technique": "Checklist-based testing",
+      "execution": "Manual",
+      "note": "Needs approval before a run, because the signup form is submitted. No account is created. Labels may be worded differently: a different wording is not a FAIL, a missing field is. Write down the kind of each field, marks for required fields, default values and list entries."
+    },
+    {
+      "id": "TC-017",
+      "rules": [
+        "R-014"
+      ],
+      "area": "Account page",
+      "path": "Negative",
+      "priority": "P1",
+      "precondition": "Signed out. The email address is not registered.",
+      "summary": "The password is not readable while it is typed on the account page",
+      "steps": [
+        "Open https://www.automationexercise.com/login",
+        "Enter the name and the email address in \"New User Signup!\"",
+        "Click \"Signup\"",
+        "Type the sample text in the field Password and look at the field. Do not click \"Create Account\""
+      ],
+      "data": [
+        "Name: Test Signup",
+        "Email Address: qa1.g.<run>@example.com",
+        "<run> is the date and time of the run, for example 202701051030",
+        "Sample text: abc123, made up, not a real password"
+      ],
+      "expected": [
+        "Step 4: each typed character is shown as a dot or another symbol",
+        "Step 4: the text \"abc123\" cannot be read in the field"
+      ],
+      "level": "System",
+      "type": "Functional",
+      "technique": "Equivalence partitioning",
+      "execution": "Manual",
+      "note": "Needs approval before a run, because the signup form is submitted. No account is created."
+    },
+    {
+      "id": "TC-018",
+      "rules": [
+        "R-021"
+      ],
+      "area": "Account page",
+      "path": "Negative",
+      "priority": "P1",
+      "precondition": "An account was created with TC-009, without the clean-up, in a normal browser window. That window stays open and signed in. A private window of the same browser is open and signed out.",
+      "summary": "A registered email address entered on the account page does not create a second account",
+      "steps": [
+        "In the private window, open https://www.automationexercise.com/login",
+        "Enter the name and the new email address in \"New User Signup!\"",
+        "Click \"Signup\"",
+        "On \"ENTER ACCOUNT INFORMATION\", replace the value of Email with the registered address. If Email cannot be changed, write that down and stop",
+        "Fill in the other details as in TC-009",
+        "Click \"Create Account\"",
+        "In the normal window, reload the page"
+      ],
+      "data": [
+        "Name: Second Person",
+        "Email Address, step 2: qa1.h.<run>@example.com",
+        "Email, step 4: the address of the existing account",
+        "<run> is the date and time of the run, for example 202701051030",
+        "Other data as in TC-009"
+      ],
+      "expected": [
+        "Step 4: if Email cannot be changed, no second account is possible on this path and the case is a PASS",
+        "Step 6: \"ACCOUNT CREATED!\" is not shown. An error page is a FAIL. A message at a field other than Email is BLOCKED: write it down.",
+        "Step 7: \"Logged in as Test Signup\" is still shown"
+      ],
+      "level": "System",
+      "type": "Functional",
+      "technique": "Error guessing",
+      "execution": "Manual",
+      "note": "Needs approval before a run. The message has no source: write down the text that is shown. Clean up: in the normal window, click \"Delete Account\" and check that \"ACCOUNT DELETED!\" is shown. If an account was created in the private window, delete it there too."
+    },
+    {
+      "id": "TC-019",
+      "rules": [
+        "R-022"
+      ],
+      "area": "Account page",
+      "path": "State",
+      "priority": "P1",
+      "precondition": "A normal window and a private window of the same browser are open, both signed out. Two private windows do not work, because they can share one session. The email address is not registered.",
+      "summary": "Of two visitors on the account page with the same new email address, only the first gets an account",
+      "steps": [
+        "In the normal window, open https://www.automationexercise.com/login, enter the first name and the email address in \"New User Signup!\" and click \"Signup\"",
+        "In the private window, do the same with the second name and the same email address",
+        "In the normal window, fill in the details as in TC-009 and click \"Create Account\"",
+        "In the private window, fill in the details as in TC-009 and click \"Create Account\"",
+        "In the normal window, click \"Continue\""
+      ],
+      "data": [
+        "First name to enter: Test Signup",
+        "Second name to enter: Second Person",
+        "Email Address in both windows: qa1.i.<run>@example.com",
+        "<run> is the date and time of the run, for example 202701051030",
+        "Other data as in TC-009"
+      ],
+      "expected": [
+        "Steps 1 and 2: \"ENTER ACCOUNT INFORMATION\" is shown in both windows",
+        "Step 3: \"ACCOUNT CREATED!\" is shown",
+        "Step 4: \"ACCOUNT CREATED!\" is not shown. An error page is a FAIL.",
+        "Step 5: \"Logged in as Test Signup\" is shown"
+      ],
+      "level": "System",
+      "type": "Functional",
+      "technique": "State transition testing",
+      "execution": "Manual",
+      "note": "Needs approval before a run. The message has no source: write down the text that is shown. Two clicks at the same moment are not tested. Clean up: in the normal window, click \"Delete Account\" and check that \"ACCOUNT DELETED!\" is shown. If an account was created in the private window, delete it there too."
+    },
+    {
+      "id": "TC-020",
+      "rules": [
+        "R-023"
+      ],
+      "area": "Complete registration",
+      "path": "Positive",
+      "priority": "P2",
+      "precondition": "Signed out. The email address is not registered.",
+      "summary": "An account is created with both checkboxes unticked",
+      "steps": [
+        "Do steps 1 to 4 of TC-009 with the email address of this case",
+        "Leave \"Sign up for our newsletter!\" and \"Receive special offers from our partners!\" unticked. Untick them if they are ticked",
+        "Fill in the other details as in step 6 of TC-009",
+        "Click \"Create Account\""
+      ],
+      "data": [
+        "Email Address: qa1.j.<run>@example.com",
+        "<run> is the date and time of the run, for example 202701051030",
+        "Other data as in TC-009"
+      ],
+      "expected": [
+        "Step 2: both checkboxes are unticked",
+        "Step 4: \"ACCOUNT CREATED!\" is shown"
+      ],
+      "level": "System",
+      "type": "Functional",
+      "technique": "Equivalence partitioning",
+      "execution": "Manual",
+      "note": "BLOCKED only when a message at a field refuses a value of this case: write the message down. An error page, or no \"ACCOUNT CREATED!\" without such a message, is a FAIL. Needs approval before a run. Clean up: click \"Continue\", then click \"Delete Account\" and check that \"ACCOUNT DELETED!\" is shown."
+    }
+  ],
+  "questions": [
+    {
+      "no": 1,
+      "type": "Technical",
+      "screenshot": "",
+      "question": "QA - 30/12/2026:\nThe account and address page appears only after the signup form is submitted, which view only does not allow. How do we get its real fields, lists and messages: screenshots from you (A), only the published texts (B), or one submission with synthetic data (C)? Our proposal: A.",
+      "answer": "Requester - 30/12/2026:\nA: I attach screenshots, with the lists open\nRequester - 01/01/2027:\nApply B",
+      "status": "Closed",
+      "tester": "QA",
+      "reviewer": "Requester",
+      "issueType": "Design",
+      "priority": "High",
+      "questionDate": "2026-12-30",
+      "expectedAnswerDate": "2027-01-06",
+      "comment": "B replaces A: only the published texts are used. What they do not say is asked in questions 9 to 11, or left to a later run"
+    },
+    {
+      "no": 2,
+      "type": "Technical",
+      "screenshot": "",
+      "question": "QA - 30/12/2026:\nIs there a requirement for required fields, lengths, password rules and error texts?",
+      "answer": "Requester - 30/12/2026:\nNo, there is none",
+      "status": "Closed",
+      "tester": "QA",
+      "reviewer": "Requester",
+      "issueType": "Requirement",
+      "priority": "High",
+      "questionDate": "2026-12-30",
+      "expectedAnswerDate": "2027-01-06",
+      "comment": "Rules without a source stay open: see questions 4 to 8"
+    },
+    {
+      "no": 3,
+      "type": "Management",
+      "screenshot": "",
+      "question": "QA - 30/12/2026:\nNo browser list was given. Which browsers must a later run cover: Chrome only (A), or Chrome, Edge, Firefox and Safari (B)?",
+      "answer": "",
+      "status": "Open",
+      "tester": "QA",
+      "reviewer": "Requester",
+      "issueType": "Test",
+      "priority": "Low",
+      "questionDate": "2026-12-30",
+      "expectedAnswerDate": "2027-01-06",
+      "comment": "Blocks nothing now"
+    },
+    {
+      "no": 4,
+      "type": "Technical",
+      "screenshot": "",
+      "question": "QA - 30/12/2026:\nThere is no requirement document. The signup form sets no longest length for Name and Email Address, and we found no source for password rules, for an email domain without a dot, or for the formats of zipcode and mobile number. Do you set these limits (A), or do we write no pass or fail cases for them and explore them in a later run (B)? Our proposal: B.",
+      "answer": "Requester - 30/12/2026:\nB: Leave them out, explore in a later run",
+      "status": "Closed",
+      "tester": "QA",
+      "reviewer": "Requester",
+      "issueType": "Requirement",
+      "priority": "High",
+      "questionDate": "2026-12-30",
+      "expectedAnswerDate": "2027-01-06",
+      "comment": "R-010 is withdrawn"
+    },
+    {
+      "no": 5,
+      "type": "Technical",
+      "screenshot": "",
+      "question": "QA - 30/12/2026:\nThere is no requirement document. On the signup form, is a name made only of spaces refused (A), or accepted (B)? Our proposal: A.",
+      "answer": "Requester - 30/12/2026:\nA: Refused",
+      "status": "Closed",
+      "tester": "QA",
+      "reviewer": "Requester",
+      "issueType": "Requirement",
+      "priority": "Medium",
+      "questionDate": "2026-12-30",
+      "expectedAnswerDate": "2027-01-06",
+      "comment": "R-009 and TC-011 written"
+    },
+    {
+      "no": 6,
+      "type": "Technical",
+      "screenshot": "",
+      "question": "QA - 30/12/2026:\nThere is no requirement document. Published Test Case 5 refuses a registered email address. Is the same address typed in other capitals also refused (A), or can it register a second account (B)? Our proposal: A.",
+      "answer": "Requester - 30/12/2026:\nA: Also refused",
+      "status": "Closed",
+      "tester": "QA",
+      "reviewer": "Requester",
+      "issueType": "Requirement",
+      "priority": "High",
+      "questionDate": "2026-12-30",
+      "expectedAnswerDate": "2027-01-06",
+      "comment": "R-008, TC-012 and TC-013 written"
+    },
+    {
+      "no": 7,
+      "type": "Technical",
+      "screenshot": "",
+      "question": "QA - 30/12/2026:\nThere is no requirement document. A visitor submits the signup form and leaves the account page without creating the account. Can the same email address be used again (A), or is it taken (B)? Our proposal: A.",
+      "answer": "Requester - 30/12/2026:\nA: Can be used again",
+      "status": "Closed",
+      "tester": "QA",
+      "reviewer": "Requester",
+      "issueType": "Requirement",
+      "priority": "Medium",
+      "questionDate": "2026-12-30",
+      "expectedAnswerDate": "2027-01-06",
+      "comment": "R-018 and TC-014 written"
+    },
+    {
+      "no": 8,
+      "type": "Technical",
+      "screenshot": "",
+      "question": "QA - 30/12/2026:\nThere is no requirement document. A visitor double-clicks \"Create Account\". Must the result be one account and \"ACCOUNT CREATED!\" without an error (A), or do we leave this out (B)? Our proposal: A.",
+      "answer": "Requester - 30/12/2026:\nA: One account and the success message, no error",
+      "status": "Closed",
+      "tester": "QA",
+      "reviewer": "Requester",
+      "issueType": "Requirement",
+      "priority": "Medium",
+      "questionDate": "2026-12-30",
+      "expectedAnswerDate": "2027-01-06",
+      "comment": "R-019 and TC-015 written"
+    },
+    {
+      "no": 9,
+      "type": "Technical",
+      "screenshot": "",
+      "question": "QA - 01/01/2027:\nThere is no requirement document and no published text about this. On the account page, which fields must be filled in before an account is created: all except Company and Address2 (A), another list that you give (B), or do we leave it out and explore it in a later run (C)? Our proposal: C, because nobody has seen the page yet.",
+      "answer": "Requester - 01/01/2027:\nC: Leave it out, explore in a later run",
+      "status": "Closed",
+      "tester": "QA",
+      "reviewer": "Requester",
+      "issueType": "Requirement",
+      "priority": "High",
+      "questionDate": "2027-01-01",
+      "expectedAnswerDate": "2027-01-06",
+      "comment": "R-013 is withdrawn"
+    },
+    {
+      "no": 10,
+      "type": "Technical",
+      "screenshot": "",
+      "question": "QA - 01/01/2027:\nThere is no requirement document and no published text about this. On the account page, must the password be hidden while it is typed (A), or do we leave it out (B)? Our proposal: A.",
+      "answer": "Requester - 01/01/2027:\nA: Must be hidden",
+      "status": "Closed",
+      "tester": "QA",
+      "reviewer": "Requester",
+      "issueType": "Requirement",
+      "priority": "High",
+      "questionDate": "2027-01-01",
+      "expectedAnswerDate": "2027-01-06",
+      "comment": "R-014 and TC-017 written"
+    },
+    {
+      "no": 11,
+      "type": "Technical",
+      "screenshot": "",
+      "question": "QA - 01/01/2027:\nThere is no requirement document and no published text about this. Must the account page already show the name and email address from the signup form (A), or do we leave it out and explore it in a later run (B)? Our proposal: B.",
+      "answer": "Requester - 01/01/2027:\nB: Leave it out, explore in a later run",
+      "status": "Closed",
+      "tester": "QA",
+      "reviewer": "Requester",
+      "issueType": "Requirement",
+      "priority": "Medium",
+      "questionDate": "2027-01-01",
+      "expectedAnswerDate": "2027-01-06",
+      "comment": "R-020 is withdrawn"
+    },
+    {
+      "no": 12,
+      "type": "Technical",
+      "screenshot": "",
+      "question": "QA - 01/01/2027:\nMust one email address have one account on every path: also when it is changed on the account page, or when two visitors submit the signup form with it before either creates the account? Yes, the second creation is refused (A), or leave it out and explore in a later run (B)? Proposal: A.",
+      "answer": "Requester - 01/01/2027:\nA: Yes, the second creation is refused",
+      "status": "Closed",
+      "tester": "QA",
+      "reviewer": "Requester",
+      "issueType": "Requirement",
+      "priority": "High",
+      "questionDate": "2027-01-01",
+      "expectedAnswerDate": "2027-01-01",
+      "comment": "Question A of the cross-check. R-021, R-022, TC-018 and TC-019 written"
+    },
+    {
+      "no": 13,
+      "type": "Technical",
+      "screenshot": "",
+      "question": "QA - 01/01/2027:\nCan an account be created with both checkboxes (\"Sign up for our newsletter!\", \"Receive special offers from our partners!\") unticked? Yes, it must be possible (A), or leave it out (B)? Proposal: A.",
+      "answer": "Requester - 01/01/2027:\nA: Yes, it must be possible",
+      "status": "Closed",
+      "tester": "QA",
+      "reviewer": "Requester",
+      "issueType": "Requirement",
+      "priority": "Medium",
+      "questionDate": "2027-01-01",
+      "expectedAnswerDate": "2027-01-01",
+      "comment": "Question B of the cross-check. R-023 and TC-020 written"
+    }
+  ]
+}
