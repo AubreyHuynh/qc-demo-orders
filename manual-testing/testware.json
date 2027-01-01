@@ -482,7 +482,7 @@
       "type": "Functional",
       "technique": "State transition testing",
       "execution": "Manual",
-      "note": "Submits data to a public site, so a run needs approval before a run. Stop on the account page; no account is created. TC-014 checks that the address stays free."
+      "note": "Submits data to a public site, so a run needs approval. Stop on the account page; no account is created. TC-014 checks that the address stays free."
     },
     {
       "id": "TC-006",
@@ -621,7 +621,7 @@
       "type": "Functional",
       "technique": "State transition testing",
       "execution": "Manual",
-      "note": "The page was not observed. BLOCKED only when a message at a field refuses a value of this case: write the message down. An error page, or no \"ACCOUNT CREATED!\" without such a message, is a FAIL. Creates an account on a public site, so a run needs approval before a run. Clean up: click \"Delete Account\" and check that \"ACCOUNT DELETED!\" is shown."
+      "note": "The page was not observed. BLOCKED only when a message at a field refuses a value of this case: write the message down. An error page, or no \"ACCOUNT CREATED!\" without such a message, is a FAIL. Creates an account on a public site, so a run needs approval. Clean up: click \"Delete Account\" and check that \"ACCOUNT DELETED!\" is shown."
     },
     {
       "id": "TC-010",
@@ -652,7 +652,7 @@
       "type": "Functional",
       "technique": "Equivalence partitioning",
       "execution": "Manual",
-      "note": "If First name, Last name, Company or Mobile Number is missing, write it down and raise a question: no source says that they belong to the address. Do not place the order. Creates an account on a public site, so a run needs approval before a run. Clean up: click \"Delete Account\" and check that \"ACCOUNT DELETED!\" is shown."
+      "note": "If First name, Last name, Company or Mobile Number is missing, write it down and raise a question: no source says that they belong to the address. Do not place the order. Creates an account on a public site, so a run needs approval. Clean up: click \"Delete Account\" and check that \"ACCOUNT DELETED!\" is shown."
     },
     {
       "id": "TC-011",
@@ -683,7 +683,7 @@
       "type": "Functional",
       "technique": "Error guessing",
       "execution": "Manual",
-      "note": "Submits data to a public site, so a run needs approval before a run. The message has no source: write down the text that is shown."
+      "note": "Submits data to a public site, so a run needs approval. The message has no source: write down the text that is shown."
     },
     {
       "id": "TC-012",
